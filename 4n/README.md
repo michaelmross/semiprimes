@@ -1,10 +1,8 @@
-# One-step-Fermat semiprimes in J_n
+# One-step-Fermat semiprimes in J_n intervals
 
 Code and data for the computational section of
 
-> M. M. Ross, *One-Step Fermat Factorization and Goldbach Representations
-with Almost-Equal Summands in Square-Centered Intervals* (2026).
-> https://doi.org/10.5281/zenodo.21753144
+[*One-Step Fermat Factorization and Goldbach Representations with Almost-Equal Summands in Square-Centered Intervals*](https://doi.org/10.5281/zenodo.21753144) (Michael M. Ross, 2026).
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.1285459916-blue.svg)](https://doi.org/10.5281/zenodo.21542821)
 
