@@ -149,4 +149,4 @@ badge in the top-level `README.md` — and the accompanying paper.
 
 ## License
 
-Code MIT, data CC BY 4.0, as for the rest of the repository.
+Code: MIT. 
