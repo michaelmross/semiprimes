@@ -1,4 +1,4 @@
-# One-step-Fermat semiprimes in J_n intervals
+# One-step Fermat semiprimes in J_n intervals
 
 Code and data for the computational section of
 
