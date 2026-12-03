@@ -1,7 +1,7 @@
-# Semiprimorial Triad
+# The Semiprimorial Triad
 
 This [repository](https://github.com/michaelmross/semiprimes/tree/main/semiprimorial) contains the computational material supporting the paper 
-[*A Semiprimorial Triad: Prime First Hits, Semiprime First Hits, and Semiprime Recurrence*](https://zenodo.org/records/21969573) (M. M. Ross, 2026).
+[*The Semiprimorial Triad: First Prime Offsets, First Semiprime Offsets, and Semiprimes at +1*](https://zenodo.org/records/21969573) (M. M. Ross, 2026).
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21970222-blue.svg)](https://doi.org/10.5281/zenodo.21970222)
 
@@ -29,7 +29,7 @@ The files here reproduce the finite results reported in the paper. In particular
 
 - all $$100$$ values $$d_1(n)$$, $$1\le n\le100$$, are determined exactly and proved prime;
 - the **prime-property** of $$d_2(n)$$ is rigorously verified for every $$1\le n\le100$$, without requiring every exact minimum to be known;
-- thirteen values of $$Q_n+1$$ with $$n\le100$$ are rigorously certified semiprime, while six cases remain deliberately unclassified.
+- fourteen values of $$Q_n+1$$ with $$n\le100$$ are rigorously certified semiprime, while four cases remain unclassified.
 
 ## Repository layout
 
@@ -41,6 +41,8 @@ semiprimorial/
 ├── supplemental/   campaign and factor-discovery Python programs
 └── README.md
 ```
+
+Run each section’s commands from the `semiprimorial/` directory unless otherwise indicated. In Bash, use `set -o pipefail` so failures in a verification command are not masked by `tee`.
 
 The first three folders contain the material needed for the finite claims in the paper. The `supplemental/` folder is research provenance: it records useful search and factor-discovery code but is not required to verify the stated finite theorems.
 
@@ -166,19 +168,19 @@ $$
 
 for infinitely many $$n$$.
 
-Through $$n=100$$, thirteen semiprime occurrences have been rigorously established:
+Through $$n=100$$, fourteen semiprime occurrences have been rigorously established:
 
 ```text
-2, 3, 8, 9, 15, 16, 19, 21, 23, 27, 29, 43, 65
+2, 3, 8, 9, 15, 16, 19, 21, 23, 27, 29, 43, 65, 74
 ```
 
-The first four are small and are factored explicitly in the paper. The nine later cases are certified here.
+The first four are small: `25 = 5²`, `217 = 7 × 31`, `209563201 = 1097 × 191033`, and `5239080001 = 23 × 227786087`. The original certification scripts verify the nine additional semiprimes through $$n=65$$. A subsequent verification establishes that $$Q_{74}+1$$ is semiprime (with 25- and 118-digit prime factors) and that $$Q_{80}+1$$ has at least three prime factors, counted with multiplicity.
 
 Files:
 
 - `qplus1_semiprime9_certify_v2.gp` — reconstructs $$Q_n+1$$, checks the exact two-factor decompositions, and proves both factors prime;
 - `qplus1_semiprime9_verify_v2.gp` — independently validates the saved certificates;
-- `qplus1_verify_74_80.gp` — independently validates the saved certificates;
+- `qplus1_verify_74_80.gp` — reconstructs the two semiprimorials, checks both exact factor products, proves both factors of $$Q_{74}+1$$ prime, and verifies that the cofactor of $$Q_{80}+1$$ is composite, establishing non-semiprimality without complete factorisation;
 - `qplus1_semiprime9_certify_v2.log` — certification transcript;
 - `qplus1_semiprime9_verify_v2.log` — verification transcript;
 - `Unresolved Q_n+1 cases.txt` — the four cases still unclassified in the $$n\le100$$ census.
@@ -189,15 +191,17 @@ The unresolved indices are
 52, 72, 77, 86
 ```
 
-No conclusion in the paper depends on how these four cases eventually factor. The finite statement is therefore the lower bound
+No conclusion in the paper depends on how these four cases eventually factor. The certified semiprimes establish the lower bound
 
 $$
-|\{n \le 100 : \Omega(Q_n + 1) = 2\}| \ge 13,
+|\{n \le 100 : \Omega(Q_n + 1) = 2\}| \ge 14,
 $$
 
-not an assertion that $$13$$ is the exact count.
+not an assertion that $$14$$ is the exact count.
 
-To rerun the nine later certifications:
+### Rerun the original nine semiprime certifications
+
+From `semiprimorial/`:
 
 ```bash
 cd Qn+1
@@ -215,6 +219,24 @@ The expected final verifier message is:
 ALL 9 Q_n+1 SEMIPRIME FACTORIZATIONS AND SAVED CERTIFICATES VALID
 ```
 
+### Verify the two additional classifications
+
+From within `Qn+1/`, run:
+
+```bash
+gp -fq qplus1_verify_74_80.gp 2>&1 | tee qplus1_verify_74_80.log
+```
+
+Expected output:
+
+```text
+VALID n=74 SEMIPRIME
+VALID n=80 NONSEMIPRIME (Omega >= 3)
+BOTH FIXED-OFFSET CLASSIFICATIONS VERIFIED
+```
+
+This script uses rigorous PARI/GP primality tests (`isprime`) directly; it does not require saved certificates or access to FactorDB. The command also generates the verification transcript `qplus1_verify_74_80.log`.
+
 ---
 
 ## 4. `supplemental/`: campaign and factor-discovery code
@@ -227,7 +249,6 @@ Examples include programs for:
 - targeted factor discovery;
 - resumable ECM campaigns;
 - campaign bookkeeping;
-- the $$Q_n+1$$ FactorDB/local-resolution campaign;
 - model and hazard diagnostics;
 - b-file target generation and value finalization.
 
@@ -264,9 +285,9 @@ The repository distinguishes three kinds of computational statement:
 
 - **exact determination** — used for $$d_1(n)$$ through $$100$$;
 - **property verification** — used for $$d_2(n)$$ through $$100$$;
-- **finite recurrence evidence** — used for $$Q_n+1$$, where thirteen hits are proved and six cases remain open.
+- **finite recurrence evidence** — used for $$Q_n+1$$, where fourteen semiprime occurrences are proved and four cases remain open.
 
-The first two are finite theorems. The third is evidence for an infinitude conjecture: no finite computation can prove or disprove that infinitely many $$Q_n+1$$ are semiprime.
+The first two are finite theorems. The third is evidence for an infinitude conjecture: a finite census alone does not establish or refute the assertion that infinitely many $$Q_n+1$$ are semiprime.
 
 No verification claim here depends on a live FactorDB entry.
 
@@ -274,8 +295,7 @@ No verification claim here depends on a live FactorDB entry.
 
 ## Citation
 
-If you use this census, please cite the repository archive on Zenodo — see the
-badge in the top-level `README.md` — and the accompanying paper.
+If you use this census, please cite the accompanying paper and the repository archive on Zenodo (see the DOI badge above). The archive cited above may not yet contain the additional verification for $$n=74$$ and $$n=80$$; use the current repository version for those results unless they are included in the archived version you cite.
 
 ## License
 
