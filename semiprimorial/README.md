@@ -180,7 +180,7 @@ Files:
 
 - `qplus1_semiprime9_certify_v2.gp` — reconstructs $$Q_n+1$$, checks the exact two-factor decompositions, and proves both factors prime;
 - `qplus1_semiprime9_verify_v2.gp` — independently validates the saved certificates;
-- `qplus1_verify_74_80.gp` — reconstructs the two semiprimorials, checks both exact factor products, proves both factors of $$Q_{74}+1$$ prime, and verifies that the cofactor of $$Q_{80}+1$$ is composite, establishing non-semiprimality without complete factorisation;
+- `qplus1_verify_74_80.gp` — reconstructs the two semiprimorials, checks both exact factor products, proves both factors of $$Q_{74}+1$$ prime, and verifies that the cofactor of $$Q_{80}+1$$ is composite, establishing non-semiprimality without complete factorization;
 - `qplus1_semiprime9_certify_v2.log` — certification transcript;
 - `qplus1_semiprime9_verify_v2.log` — verification transcript;
 - `Unresolved Q_n+1 cases.txt` — the four cases still unclassified in the $$n\le100$$ census.
