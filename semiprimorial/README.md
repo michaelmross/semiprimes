@@ -178,17 +178,18 @@ Files:
 
 - `qplus1_semiprime9_certify_v2.gp` — reconstructs $$Q_n+1$$, checks the exact two-factor decompositions, and proves both factors prime;
 - `qplus1_semiprime9_verify_v2.gp` — independently validates the saved certificates;
+- `qplus1_verify_74_80.gp` — independently validates the saved certificates;
 - `qplus1_semiprime9_certify_v2.log` — certification transcript;
 - `qplus1_semiprime9_verify_v2.log` — verification transcript;
-- `qplus1_open_after_resolve.txt` — the six cases still unclassified in the $$n\le100$$ census.
+- `Unresolved Q_n+1 cases.txt` — the four cases still unclassified in the $$n\le100$$ census.
 
 The unresolved indices are
 
 ```text
-52, 72, 74, 77, 80, 86
+52, 72, 77, 86
 ```
 
-No conclusion in the paper depends on how these six cases eventually factor. The finite statement is therefore the lower bound
+No conclusion in the paper depends on how these four cases eventually factor. The finite statement is therefore the lower bound
 
 $$
 |\{n \le 100 : \Omega(Q_n + 1) = 2\}| \ge 13,
